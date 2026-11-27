@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheongpung Bridge — Model &amp; Real</title>
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --bg:#f6f3ec; --surface:#ffffff; --text:#1d2a33; --muted:#5b6872;
+  --accent:#c2452d; --line:#d9d3c6; --water:#cfe3ea; --ink:#1d2a33;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10181d; --surface:#18232a; --text:#eef1f2; --muted:#9fb0ba;
+    --accent:#ff7a5c; --line:#2c3b44; --water:#1e3541; --ink:#eef1f2;
+  }
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10181d; --surface:#18232a; --text:#eef1f2; --muted:#9fb0ba;
+  --accent:#ff7a5c; --line:#2c3b44; --water:#1e3541; --ink:#eef1f2;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:68px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Georgia,"Times New Roman",serif;line-height:1.65;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
+:root{--bar-h:56px}
+.cover{position:relative;min-height:calc(100vh - var(--bar-h));min-height:calc(100svh - var(--bar-h));
+  background:#0d1519;overflow:hidden;display:flex;align-items:flex-end}
+.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#8fa3ad;font-family:system-ui,sans-serif;font-size:14px;letter-spacing:.06em;text-align:center;padding:20px;
+  background:repeating-linear-gradient(135deg,#0d1519 0 18px,#111c22 18px 36px)}
+.vph b{display:block;font-size:34px;margin-bottom:6px;opacity:.7}
+.cover::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;
+  background:linear-gradient(to top,rgba(0,0,0,.65),transparent);pointer-events:none}
+.credit{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:0 20px 36px;color:#fff;
+  font-family:Georgia,"Times New Roman",serif}
+.credit small{display:block;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.credit strong{display:block;font-size:clamp(28px,7vw,44px);line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.intro{padding-top:32px}
+.credit .hint{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);margin-top:14px}
+.hint i{display:block;font-style:normal;font-size:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+.bar{position:-webkit-sticky;position:sticky;top:0;z-index:20;height:var(--bar-h);
+  background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  transition:box-shadow .2s}
+.bar.stuck{box-shadow:0 4px 18px rgba(0,0,0,.16);border-top-color:transparent}
+.bar-in{max-width:760px;margin:0 auto;height:100%;padding:0 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.bar-title{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-title small{color:var(--muted);font-weight:400;margin-left:8px}
+.bar nav{display:flex;gap:6px;flex-shrink:0}
+.bar nav a{color:var(--text);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line)}
+.bar nav a:hover,.bar nav a:focus-visible{border-color:var(--accent);color:var(--accent)}
+@media(max-width:420px){.bar-title small{display:none}}
+.kicker{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.1;margin:8px 0 4px;font-weight:700}
+.ko{font-family:system-ui,sans-serif;color:var(--muted);font-size:18px;margin:0}
+.hero{margin:22px 0 8px;background:var(--water);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.hero svg{display:block;width:100%;height:auto}
+h2{font-size:24px;margin:40px 0 8px;font-weight:700}
+h2 span{color:var(--accent)}
+p{margin:0 0 14px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 6px;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(min-width:560px){.facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-size:22px;color:var(--ink)}
+.fact small{color:var(--muted);font-size:12px}
+.gallery{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}}
+figure{margin:0}
+.ph{aspect-ratio:4/3;border-radius:12px;border:2px dashed var(--line);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);
+  font-family:system-ui,sans-serif;font-size:14px;text-align:center;padding:12px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+figcaption{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:6px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--muted)}
+
+/* strong{
+  font: size 1rem;
+} */
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="vph" id="vph"><div><b>▶</b>Slow-motion video of the bridge goes here</div></div>
+  <div class="credit">
+    <small>Built by</small>
+    <strong id="author" style="font-size: 24px;"></strong>
+    <strong id="author2" style="font-size: 24px;"></strong>
+    <!-- <br> -->
+    <small>Supervised by</small>
+    <strong id="author3" style="font-size: 24px;"></strong>
+    <!-- <br> -->
+    <div class="hint" style="color: #ff7a5c;">Scroll<i>↓</i></div>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-title">Cheongpung Bridge<small>청풍대교</small></div>
+    <nav aria-label="Sections"><a href="#real">Real</a><a href="#model">Model</a></nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="intro">
+    <div class="kicker">Scale model display</div>
+    <h1>Cheongpung Bridge</h1>
+    <p class="ko">청풍대교 · Jecheon, South Korea</p>
+    <div class="hero" aria-hidden="true">
+      <!-- <svg id="art" viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg"></svg> -->
+    </div>
+  </section>
+
+  <h2 id="real"><span>01</span> The real bridge</h2>
+  <p>Cheongpung Bridge is a cable-stayed road bridge carrying Route 82 across Chungju Lake (known locally as Cheongpung Lake) in Jecheon, North Chungcheong Province. Built between December 2004 and September 2010, it was designed as a steel–concrete hybrid: two reinforced-concrete pylons rise 103 metres, and a fan of cables supports a deck that spans 327 metres in a single leap over deep water. The long main span was built outward from the pylons by the free cantilever method, while the shorter side spans were cast on temporary supports. The result is a slender structure that crosses the lake while leaving the surrounding landscape largely unspoiled.</p>
+  <div class="facts">
+    <div class="fact"><b>442 m</b><small>Total length</small></div>
+    <div class="fact"><b>327 m</b><small>Main span</small></div>
+    <div class="fact"><b>103 m</b><small>Pylon height</small></div>
+    <div class="fact"><b>2010</b><small>Completed</small></div>
+  </div>
+  <div class="gallery">
+    <figure><div class="ph" data-slot="real1">Photo of the real bridge</div><figcaption>Cheongpung Bridge over Chungju Lake</figcaption></figure>
+    <figure><div class="ph" data-slot="real2">Photo of the real bridge</div><figcaption>The pylons and cable fan</figcaption></figure>
+  </div>
+
+  <h2 id="model"><span>02</span> The model</h2>
+  <p>This hand-built model recreates the bridge’s defining features at table-top size: the two tall pylons, the symmetrical fan of stay cables, and the long, level main deck. Building it shows how a cable-stayed bridge works: the cables carry the weight of the deck up to the pylons, which pass the load down to the ground, keeping the span in balance on both sides.</p>
+  <div class="gallery">
+    <figure><div class="ph" data-slot="model1">Photo of the model</div><figcaption>The model, full view</figcaption></figure>
+    <figure><div class="ph" data-slot="model2">Photo of the model</div><figcaption>Detail of the pylon and cables</figcaption></figure>
+  </div>
+
+  <footer>Real-bridge figures from published engineering sources (Structurae, Wikipedia). Thank you for visiting the display!</footer>
+</div>
+
+<script>
+// (function(){
+//   // Draw a stylised cable-stayed bridge
+//   var s=document.getElementById('art'), ns='http://www.w3.org/2000/svg', out='';
+//   var deckY=165, topY=30, px=[190,410];
+//   out+='<rect x="0" y="'+(deckY+10)+'" width="600" height="80" fill="currentColor" opacity="0"/>';
+//   out+='<g style="color:var(--ink)" stroke="currentColor" fill="none">';
+//   px.forEach(function(x,i){
+//     for(var k=1;k<=7;k++){
+//       var y=topY+14+k*10, d=k*26;
+//       out+='<line x1="'+x+'" y1="'+y+'" x2="'+(x-d)+'" y2="'+deckY+'" stroke-width="1.1" opacity=".75"/>';
+//       out+='<line x1="'+x+'" y1="'+y+'" x2="'+(x+d)+'" y2="'+deckY+'" stroke-width="1.1" opacity=".75"/>';
+//     }
+//     out+='<line x1="'+x+'" y1="'+topY+'" x2="'+x+'" y2="'+(deckY+45)+'" stroke-width="7" stroke-linecap="round"/>';
+//   });
+//   out+='<line x1="10" y1="'+deckY+'" x2="590" y2="'+deckY+'" stroke-width="6" stroke-linecap="round" style="color:var(--accent)" />';
+//   out+='</g>';
+//   out+='<path d="M0 '+(deckY+36)+' Q150 '+(deckY+28)+' 300 '+(deckY+36)+' T600 '+(deckY+36)+' V230 H0Z" style="fill:var(--ink)" opacity=".12"/>';
+//   // s.innerHTML=out;
+// })();
+
+// Shadow once the header has reached the top
+var bar=document.getElementById('bar');
+function chk(){bar.classList.toggle('stuck',bar.getBoundingClientRect().top<=0.5)}
+addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
+
+// Video + name: set these two values
+var videoSrc="bridge-slowmo.mp4";          // e.g. "bridge-slowmo.mp4" or a full URL
+var authorName="Ali Fkri Mussa";
+var authorName2="Shadi Ako Ahmad";
+var authorName3="Asst. Prof. Dr. Ghafur H. Ahmed";
+
+
+
+document.getElementById('author').textContent=authorName;
+document.getElementById('author2').textContent=authorName2;
+document.getElementById('author3').textContent=authorName3;
+if(videoSrc){
+  var v=document.createElement('video');
+  v.src=videoSrc;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;
+  v.setAttribute('playsinline','');v.setAttribute('aria-label','Slow-motion video of the bridge');
+  document.getElementById('vph').replaceWith(v);
+}
+
+// Optional: set photo URLs/data here, e.g. photos.model1 = "data:image/jpeg;base64,..."
+var photos={"real1":"real1.jpeg"};
+document.querySelectorAll('.ph[data-slot]').forEach(function(el){
+  var src=photos[el.dataset.slot];
+  if(src){el.innerHTML='<img alt="" src="'+src+'">';el.style.border='none';}
+});
+</script>
+</body>
+</html>
