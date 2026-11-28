@@ -143,16 +143,18 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
   </div>
 
   <h2 id="model"><span>02</span> The model</h2>
-  <p>This hand-built model recreates the bridge’s defining features at table-top size: the two tall pylons, the symmetrical fan of stay cables, and the long, level main deck. Building it shows how a cable-stayed bridge works: the cables carry the weight of the deck up to the pylons, which pass the load down to the ground, keeping the span in balance on both sides.</p>
+  <p>
+    This handmade cable-stayed bridge model features a total deck length of 115 centimetres, comprising a 68-centimetre main span and two 23.5-centimetre side spans. A fan of cables anchored to two 50-centimetre pylons supports the deck as it leaps in a single span over the water.
+  </p>
     <div class="facts">
                     <!-- TODO: Replace TODO with actual values -->
-    <div class="fact"><b>TODO</b><small>Total length</small></div> 
-    <div class="fact"><b>TODO</b><small>Main span</small></div>
-    <div class="fact"><b>TODO</b><small>Pylon height</small></div>
+    <div class="fact"><b>115 cm</b><small>Total length</small></div> 
+    <div class="fact"><b>68 cm</b><small>Main span</small></div>
+    <div class="fact"><b>50 cm</b><small>Pylon height</small></div>
   </div>
   <div class="gallery">
-    <figure><div class="ph" data-slot="model1">Photo of the model</div></figure>
-    <figure><div class="ph" data-slot="model2">Photo of the model</div></figure>
+    <figure><div class="ph" data-slot="model1"></div></figure>
+    <figure><div class="ph" data-slot="model2"></div></figure>
   </div>
 
   <footer>Thank you for visiting the display!</footer>
@@ -203,7 +205,7 @@ if(videoSrc){
 }
 
 // Optional: set photo URLs/data here, e.g. photos.model1 = "data:image/jpeg;base64,..."
-var photos={"real1":"real1.jpeg"};
+var photos={"real1":"real1.jpeg", "real2":"real2.jpg", "model1":"model1.jpg", "model2":"model2.jpg"};
 document.querySelectorAll('.ph[data-slot]').forEach(function(el){
   var src=photos[el.dataset.slot];
   if(src){el.innerHTML='<img alt="" src="'+src+'">';el.style.border='none';}
